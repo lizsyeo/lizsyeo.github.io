@@ -1,0 +1,80 @@
+---
+layout: portfolio
+title: Portfolio
+---
+
+<div class="hero">
+<div><div class="label">Data science & analytics · Toronto</div>
+<h1>Hi, I’m <em>Elizabeth.</em></h1>
+<p>I work in banking and love solving tricky data problems, from spotting fraud in a sea of everyday payments to estimating emissions when vehicle details are missing. I build Python pipelines and Power BI dashboards to help teams understand lending portfolios and measure their climate impact.</p>
+<div class="links"><a class="button" href="#work">Explore my work ↓</a><a href="https://github.com/lizsyeo">GitHub ↗</a><a href="https://www.linkedin.com/in/eliyeo">LinkedIn ↗</a></div></div>
+<svg class="art" viewBox="0 0 440 340" aria-hidden="true">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.6" fill="#164941"/></pattern>
+<clipPath id="disc"><circle cx="220" cy="170" r="165"/></clipPath></defs>
+<g clip-path="url(#disc)">
+<rect width="440" height="340" fill="#dceadd"/>
+<circle cx="275" cy="103" r="80" fill="#d7f687"/>
+<path d="M0 95Q125 40 208 190T440 135V350H0" fill="url(#dots)"/>
+<path d="M0 328Q142 299 218 174T440 92V350H0" fill="#007160"/>
+<path d="M0 330Q120 140 253 220T440 130V350H0" fill="#142f30"/>
+<path d="M40 288C220 303 202 79 410 125" fill="none" stroke="#fff" stroke-width="3"/>
+<g fill="#ffb58e" stroke="#142f30" stroke-width="3"><circle cx="129" cy="272" r="9"/><circle cx="230" cy="182" r="9"/><circle cx="333" cy="122" r="9"/></g></g></svg>
+</div>
+<section id="work"><h2>Selected work</h2>
+<div class="feature"><div>
+<div class="label">01 / Personal project · Python</div>
+<h3>What does 99.83% accuracy miss?</h3>
+<p>In the credit card dataset I explored, only <strong>0.17%</strong> of transactions were fraudulent. A model that cleared every payment would be 99.83% accurate and miss every case of fraud.</p>
+<p style="margin-top:16px">I’d evaluate a detection rule by asking two questions. How much fraud does it catch? How many legitimate payments would someone have to review?</p>
+<div class="links"><a href="{% post_url 2024-08-12-predicting-credit-card-fraud %}">Analysis →</a><a href="https://nbviewer.org/github/lizsyeo/credit_card_fraud/blob/main/credit_card_fraud_code.ipynb">Read the notebook ↗</a><a href="https://github.com/lizsyeo/credit_card_fraud">Source code ↗</a></div>
+</div>
+<div class="panel">
+<div class="label">Try it · 100,000 payments</div>
+<p>Assume we catch 136 of 170 frauds (80% recall). Adjust the share of legitimate payments flagged by mistake.</p>
+<div class="row" style="margin-top:22px"><label for="rate">False positive rate</label><strong id="pct">1.0%</strong></div>
+<input id="rate" type="range" min="0" max="5" step="0.1" value="1">
+<div id="result" aria-live="polite">
+<div class="row"><b>Alerts for review</b><b id="total">1,134</b></div>
+<div class="bar" aria-hidden="true"><div id="caught"></div></div>
+<div class="row"><strong>136 frauds</strong><span style="color:#ffb58e" id="false">998 false alarms</span></div>
+<p id="precision">12.0% of alerts are fraud (precision).</p></div>
+<small>Illustrative scenario using the rounded fraud rate. Model performance is hypothetical.</small>
+</div></div>
+<div class="pair">
+<article><div class="label">02 / Banking · Power BI & DAX</div>
+<h3>One energy ratio, two levels of access</h3>
+<p>How can teams explore the Energy Supply Ratio across the bank while keeping individual lending records restricted?</p>
+<details><summary>How I designed the dashboard</summary>
+<p>I built a shared Power BI model for lending and financing activity. A summary shows the portfolio by product and business line. Authorized users can trace a change down to the client and transaction.</p>
+<p>I used row-level security to control which records each person can see. For quarter-over-quarter comparisons, I adjusted the date filters so the previous quarter stays visible when someone selects a single quarter.</p>
+<p>My first check when a number looks off is to follow the same business line from the summary to the detail table and reconcile the totals.</p></details></article>
+<article><div class="label">03 / Climate analytics · Python & SQL</div>
+<h3>Estimating emissions from auto loans</h3>
+<p>A vehicle record might include the make but omit the model. How much can we still say about its emissions?</p>
+<details><summary>How I handled missing data</summary>
+<p>I matched loan records to vehicle efficiency data and regional driving estimates. Where possible, I used model-specific factors and provincial mileage. For incomplete records, I used broader averages and recorded which estimate each loan received.</p>
+<p>I calculated tailpipe emissions separately from emissions associated with electricity use, then attributed a share to the loan based on the outstanding balance and vehicle purchase price.</p>
+<p>I tracked data quality alongside the emissions estimate. Weighting those scores by loan balance shows where better vehicle data would matter most to the portfolio.</p></details></article>
+</div></section>
+<section id="about" class="bio"><h2>About me</h2>
+<div><p style="margin-top:0">My work in banking spans cybersecurity, finance, data governance and sustainability analytics. I’ve always enjoyed solving problems by digging into data, spotting patterns and figuring out what they mean.</p>
+<p>In my day-to-day work, I use SQL to join and validate data from different sources, Python to write reusable functions and automate calculations, and Power BI to build interactive dashboards that let people explore the data visually.</p>
+<div class="links"><a href="/work-experience/">Experience →</a><a href="/skills/">Technical skills →</a></div></div></section>
+
+<script>
+const get = id => document.getElementById(id);
+const rate = get('rate');
+function calculate() {
+  const errors = Math.round(99830 * Number(rate.value) / 100);
+  const alerts = 136 + errors;
+  const precision = 13600 / alerts;
+  get('pct').textContent = Number(rate.value).toFixed(1) + '%';
+  rate.setAttribute('aria-valuetext', get('pct').textContent);
+  get('total').textContent = alerts.toLocaleString('en-CA');
+  get('caught').style.width = precision + '%';
+  get('false').textContent = errors.toLocaleString('en-CA') + ' false alarms';
+  get('precision').textContent = precision.toFixed(1) + '% of alerts are fraud (precision).';
+}
+rate.addEventListener('input', calculate);
+calculate();
+</script>
