@@ -1,0 +1,45 @@
+---
+layout: portfolio
+title: What students took away from workshops
+permalink: /student-workshops/
+---
+<style>
+.survey{background:#e3eee4;padding:clamp(18px,4vw,32px);border-radius:22px;margin:26px 0;font-variant-numeric:tabular-nums}
+.survey figcaption{font-size:20px;font-weight:650}
+.score{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font-size:15px}
+.rail{margin:0 5px;height:4px;background:#b7cbc0;position:relative}
+.rail i{position:absolute;width:16px;height:16px;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.survey small{color:#23433a;margin:0}
+</style>
+<div class="reading">
+<div class="label">Data for Good · Common Compass datathon</div>
+<h1>What did students feel more confident doing?</h1>
+<p>It’s one thing to know that asking for help matters. It’s another to feel confident finding that help. As part of Team YYZ, I analysed student surveys for Common Compass to explore how students felt about managing schoolwork and getting mental health support before and after workshops.</p>
+<p>Two skills stood out in the responses. After the workshops, students reported more confidence in tackling procrastination and accessing support. The surveys captured how prepared students felt. Whether they later earned higher grades or experienced better mental health remains an open question.</p>
+<h2>Getting started on schoolwork</h2>
+<figure class="survey"><figcaption>Confidence in managing procrastination</figcaption>
+<div class="score"><span>Before · 235 responses</span><b>2.58</b></div><div class="rail" aria-hidden="true"><i style="left:39.575%;background:#a44118"></i></div>
+<div class="score"><span>After · 151 responses</span><b>3.37</b></div><div class="rail" aria-hidden="true"><i style="left:59.275%;background:#006956"></i></div>
+<div class="score" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<small>Average confidence on a five-point scale</small></figure>
+<p>The average rating was <strong>0.79 points higher</strong> after the academic workshop. The middle response also moved from 2 to 3. For comparison, confidence in time management was 0.30 points higher and confidence in handling academic stress was 0.32 points higher.</p>
+<p>The procrastination result held in the same direction at all three schools with responses before and after the workshop. Two schools had fewer than 30 responses afterwards, so I’d be cautious about comparing schools.</p>
+<h2>Finding mental health support</h2>
+<figure class="survey"><figcaption>Confidence in accessing support</figcaption>
+<div class="score"><span>Before · 100 responses</span><b>3.55</b></div><div class="rail" aria-hidden="true"><i style="left:63.74999999999999%;background:#a44118"></i></div>
+<div class="score"><span>After · 36 responses</span><b>4.11</b></div><div class="rail" aria-hidden="true"><i style="left:77.77499999999999%;background:#006956"></i></div>
+<div class="score" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<small>Average confidence on a five-point scale</small></figure>
+<p>The average was <strong>0.56 points higher</strong> after the mental health workshop. Confidence in using coping strategies showed a smaller difference of 0.18 points. The evidence for that second difference was inconclusive.</p>
+<p>Only 36 responses were available after the workshop for the question about accessing support, compared with 100 before. The mix of schools also changed. One school accounted for 61 of the 100 earlier responses and just one of the 36 later responses. That makes the overall comparison preliminary.</p>
+<h2>How we compared responses</h2>
+<p>Using Python and pandas, our team joined survey records, questions, responses and a table that mapped questions to the skills they measured. We cleaned the numeric ratings and checked that higher scores consistently represented more positive responses.</p>
+<p>We compared questions with at least 30 responses in each phase. We couldn’t match individual students across phases, so each chart compares two groups. A difference between groups could reflect who responded as well as what happened in the workshop.</p>
+<details><summary>Statistical methods and checks</summary>
+<p>We used two-sided Mann–Whitney U tests to compare the distributions of ordered ratings. The charts show means for readability. The tests use ranks. Both highlighted comparisons had medium rank-biserial effect sizes under the team’s thresholds.</p>
+<p>For procrastination, the effect size was 0.376 (p &lt; 0.001). For accessing support, it was 0.331 (p = 0.0017). These are exploratory results across multiple questions, with unadjusted p-values.</p>
+<p>Two questions about mood and connection appeared in both workshop types. The original test grouped them by question concept alone. I excluded those pooled comparisons from this write-up because they can’t distinguish the two workshops.</p></details>
+<h2>What I’d ask a month later</h2>
+<p>I’d ask students to describe the last time they put off an assignment and what helped them start. For the support workshop, I’d ask whether they could name a place to get help and explain the first step. Those answers would help facilitators see which skills students could still use several weeks later.</p>
+<div class="links"><a href="/#work">← Back to projects</a></div>
+</div>
