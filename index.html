@@ -23,9 +23,9 @@ title: Portfolio
 <section id="work"><h2>Selected work</h2>
 <div class="feature"><div>
 <div class="label">01 / Personal project · Python</div>
-<h3>What does 99.83% accuracy miss?</h3>
-<p>In the credit card dataset I explored, only <strong>0.17%</strong> of transactions were fraudulent. A model that cleared every payment would be 99.83% accurate and miss every case of fraud.</p>
-<p style="margin-top:16px">I’d evaluate a detection rule by asking two questions. How much fraud does it catch? How many legitimate payments would someone have to review?</p>
+<h3>What does 99.88% accuracy miss?</h3>
+<p>Across one million credit card transactions, <strong>8.74%</strong> were fraudulent. On the test set, my nearest-neighbours model missed 195 frauds and flagged 116 legitimate payments.</p>
+<p style="margin-top:16px">What happens when fraud is much rarer? Try the hypothetical example to see how quickly false alarms can fill a review queue.</p>
 <div class="links"><a href="{% post_url 2024-08-12-predicting-credit-card-fraud %}">Analysis →</a><a href="https://nbviewer.org/github/lizsyeo/credit_card_fraud/blob/main/credit_card_fraud_code.ipynb">Read the notebook ↗</a><a href="https://github.com/lizsyeo/credit_card_fraud">Source code ↗</a></div>
 </div>
 <div class="panel">
@@ -38,7 +38,7 @@ title: Portfolio
 <div class="bar" aria-hidden="true"><div id="caught"></div></div>
 <div class="row"><strong>136 frauds</strong><span style="color:#ffb58e" id="false">998 false alarms</span></div>
 <p id="precision">12.0% of alerts are fraud (precision).</p></div>
-<small>Illustrative scenario using the rounded fraud rate. Model performance is hypothetical.</small>
+<small>This illustration uses a hypothetical 0.17% fraud rate and 80% recall. The notebook results are shown in the analysis.</small>
 </div></div>
 <div class="pair">
 <article><div class="label">02 / Banking · Power BI & DAX</div>
