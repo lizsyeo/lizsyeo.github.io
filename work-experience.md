@@ -4,7 +4,7 @@ title: "Work Experience"
 permalink: /work-experience/
 ---
 <div class="reading">
-<div class="label">Scotiabank · Toronto · November 2023–present</div>
+<div class="label">Banking · Toronto · November 2023–present</div>
 <h1>Work experience</h1>
 <h2>Sustainability analytics</h2>
 <p>I develop reporting tools for teams tracking sustainable finance, affordable housing and the energy mix of financing activity. I built a shared model for the Energy Supply Ratio dashboard so reports use consistent measures across business lines.</p>
