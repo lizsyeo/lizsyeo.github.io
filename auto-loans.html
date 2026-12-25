@@ -1,0 +1,41 @@
+---
+layout: portfolio
+title: Estimating emissions from auto loans
+permalink: /auto-loans/
+---
+<style>
+.loan-chart,.loan-note{margin:28px 0;padding:clamp(16px,4vw,32px);background:#e3eee4;border-radius:18px}
+.loan-note{background:#f5e7d9;font-size:16px}
+.loan-chart figcaption{font-weight:700}
+.loan-row{display:flex;justify-content:space-between;gap:12px;margin:20px 0 5px;font-variant-numeric:tabular-nums}
+.track{background:#cad6ce;border-radius:6px;overflow:hidden}
+.track div{height:16px}
+</style>
+<div class="reading">
+<div class="label">Climate analytics · Python</div>
+<h1>Estimating emissions from auto loans</h1>
+<p>What happens when a lender knows a car’s make but the model is missing? I tested this by hiding the model details for 20 vehicles in a sample of 100 loans. Using an average for those vehicles lowered the estimated total by <strong>12.6%</strong>.</p>
+<aside class="loan-note"><strong>About this public example</strong><br>This is a simplified version of the approach I use in my work. I created the data, assumptions and code for this demonstration. No customer records, internal code or bank results are included. The figures are illustrative and unsuitable for formal emissions reporting.</aside>
+<h2>How much belongs to one loan?</h2>
+<p>Imagine a car that drives 15,000 km a year and emits 160 grams of CO₂ per kilometre. That adds up to 2.4 tonnes of CO₂ a year. If the remaining loan is $15,000 and the car originally cost $30,000, the lender’s share is half, or <strong>1.2 tonnes</strong>.</p>
+<p>I use the same annual distance for every vehicle and cap the lender’s share at 100%. For electric cars, I count emissions from generating the electricity used to charge them. This example leaves out manufacturing and fuel production.</p>
+<h2>Which vehicles contribute the most?</h2>
+<figure class="loan-chart"><figcaption>Annual financed CO₂ by group · 125.25 tonnes in total</figcaption><div class="loan-row"><span>20 gas SUVs</span><b>56.25 t</b></div><div class="track" aria-hidden="true"><div style="width:100%;background:#ae512b"></div></div>
+<div class="loan-row"><span>40 gas cars</span><b>48.00 t</b></div><div class="track" aria-hidden="true"><div style="width:85.33333333333333%;background:#007160"></div></div>
+<div class="loan-row"><span>25 hybrids</span><b>18.75 t</b></div><div class="track" aria-hidden="true"><div style="width:33.333333333333336%;background:#007160"></div></div>
+<div class="loan-row"><span>15 electric cars</span><b>2.25 t</b></div><div class="track" aria-hidden="true"><div style="width:4%;background:#007160"></div></div></figure>
+<p>The 20 SUVs account for <strong>45% of the total</strong>, more than all 40 gas cars combined. Two assumptions explain the difference. The SUVs emit more per kilometre, and 75% of their original price is still financed, compared with 50% for the cars.</p>
+<details><summary>See the vehicle assumptions</summary><p>Gas cars emit 160 g CO₂/km, SUVs 250 and conventional hybrids 100. Electric cars use 20 kWh per 100 km on a grid emitting 100 g CO₂/kWh. Hybrids and electric cars are both 50% financed. Each bar shows the whole group’s contribution, so group size matters too.</p></details>
+<h2>What changes when model details disappear?</h2>
+<p>I kept the loan balances and driving distances the same. For the 20 SUVs, I replaced the model-specific rate of 250 g CO₂/km with an illustrative make average of 180 g CO₂/km.</p>
+<figure class="loan-chart"><figcaption>Annual financed CO₂ for the same 100 loans</figcaption><div class="loan-row"><span>All models known</span><b>125.25 t</b></div><div class="track" aria-hidden="true"><div style="width:100%;background:#ae512b"></div></div>
+<div class="loan-row"><span>20 models missing</span><b>109.50 t</b></div><div class="track" aria-hidden="true"><div style="width:87.42514970059881%;background:#007160"></div></div></figure>
+<p>The estimate falls by <strong>15.75 tonnes</strong> even though nobody drove less. The average was too low for the vehicles with missing details. If the missing vehicles were more efficient than average, the estimate could move in the opposite direction.</p>
+<h2>Where would I improve the data first?</h2>
+<p>Those 20 loans represent 28.9% of the outstanding balance. I’d start by recovering model details for the larger loans where the average looks least representative. I’d also track how much of the portfolio relies on averages, so a change in data quality is easier to spot when comparing years.</p>
+<h2>Try the analysis</h2>
+<p>Download the script and run <code>python auto_loans.py</code> with Python 3.9 or later. It creates a CSV with one row per loan and an HTML report with both charts. Try changing the SUV average from 180 to 250. The gap disappears.</p>
+<div class="links"><a href="https://github.com/lizsyeo/lizsyeo.github.io/blob/main/auto_loans.py">Source code ↗</a><a download href="/auto_loans.py">Download Python ↓</a></div>
+<p>For background on allocating vehicle emissions to a loan, see <a href="https://carbonaccountingfinancials.com/files/institutions_downloads/2021vancityfinancedemissionsapproachmethodology.pdf#page=26">Vancity’s published methodology, page 26</a>.</p>
+<a href="/#work">← Back to projects</a>
+</div>
